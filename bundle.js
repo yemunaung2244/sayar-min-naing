@@ -9725,7 +9725,7 @@ const POWER_TYPES = {
   },
 };
 
-// ကျမ်းပါ (စာမျက်နှာ ၁၅၀ – ၁၅၁) နက္ခတ် ၂၇ လုံး ပါဒ်အတိအကျ စည်းမျဉ်းများ
+// ကျမ်းပါ နက္ခတ် ၂၇ လုံး ပါဒ်အတိအကျ စည်းမျဉ်းများ
 const NAKSHATRA_RULES = [
   { index: 0, name: 'အဿဝဏီ', padas: [1], power: 'vargottama', text: 'အဿဝဏီနက္ခတ် ပထမပါဒ်ဟာ ဝဂ္ဂုတ္တမအားရှိပါတယ်။' },
   { index: 1, name: 'ဘရဏီ', padas: [1], power: 'wealth', text: 'ဘရဏီနက္ခတ် ပထမပါဒ်ဟာ သူဌေးဖြစ်စေတတ်သော အားရှိပါတယ်။' },
@@ -9812,7 +9812,7 @@ const AUTHOR_NOTES = [
 ];
 
 // ============================================================================
-// အဓိပတိစသော နက္ခတ်များ (စာမျက်နှာ ၁၅၃ – ၁၅၅)
+// အဓိပတိစသော နက္ခတ်များ
 // ============================================================================
 
 const MYANMAR_PLANETS_MOD8 = [
@@ -11095,7 +11095,7 @@ function renderAdhipatiView() {
   const notesHtml = `
     <section class="system-block">
       <div class="system-block-header">
-        <h3><span class="system-num">၃</span> ဆရာမင်းနိုင်၏ ကျမ်းပါရှင်းလင်းချက် (စာမျက်နှာ ၁၅၃ – ၁၅၅)</h3>
+        <h3><span class="system-num">၃</span> ဆရာမင်းနိုင်၏ ကျမ်းပါရှင်းလင်းချက်</h3>
       </div>
       <div class="system-block-body">
         <div class="notes-list">

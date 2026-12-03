@@ -640,7 +640,7 @@ function renderAdhipatiView() {
   const notesHtml = `
     <section class="system-block">
       <div class="system-block-header">
-        <h3><span class="system-num">၃</span> ဆရာမင်းနိုင်၏ ကျမ်းပါရှင်းလင်းချက် (စာမျက်နှာ ၁၅၃ – ၁၅၅)</h3>
+        <h3><span class="system-num">၃</span> ဆရာမင်းနိုင်၏ ကျမ်းပါရှင်းလင်းချက်</h3>
       </div>
       <div class="system-block-body">
         <div class="notes-list">
