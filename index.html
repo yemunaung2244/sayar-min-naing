@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#dff3ff">
   <meta name="description" content="ဆရာမင်းနိုင် နက္ခတ်မှတ်စု — ဥတ္တမ၊ သူတော်ကောင်းနဲ့ သူဌေး ပါဒ်တွက်စက် နှင့် အဓိပတိစသော နက္ခတ် (၉) ဌာန / အထွန်းနှင့် ပုတိ တွက်စက်">
   <title>ဆရာမင်းနိုင် · ဥတ္တမ၊ သူတော်ကောင်း၊ သူဌေး နှင့် အဓိပတိ ၉ ဌာန</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="bundle.js?v=yearly-calculators"></script>
+  <link rel="stylesheet" href="style.css?v=mahinda">
+  <script defer src="bundle.js?v=mahinda"></script>
 </head>
 <body>
   <header class="top">
@@ -40,6 +40,7 @@
       <button type="button" data-view="transit" aria-pressed="true">ကောဇာ / အခါရှာ</button>
       <button type="button" data-view="natal" aria-pressed="false">မူလ + ကောဇာ</button>
       <button type="button" data-view="adhipati" aria-pressed="false">အဓိပတိ ၉ ဌာန</button>
+      <button type="button" data-view="mahinda" aria-pressed="false">မဟိန္ဒနက္ခတ်</button>
       <button type="button" data-view="catalog" aria-pressed="false">၂၇ နက္ခတ်/လမ်းညွှန်</button>
     </nav>
 
@@ -214,7 +215,18 @@
       <div id="adhipati-output" aria-live="polite"></div>
     </section>
 
-    <!-- VIEW 4: 27 NAKSHATRA CATALOG & AUTHOR GUIDE -->
+    <section id="view-mahinda" aria-labelledby="mahinda-heading" hidden>
+      <div class="panel controls">
+        <h2 id="mahinda-heading">မဟိန္ဒနက္ခတ်</h2>
+        <label class="field">မိမိ ဇနမနက္ခတ်
+          <select id="mahinda-janma-star"></select>
+        </label>
+        <p class="hint">ဇနမနက္ခတ်ကို ပထမလုံးအဖြစ် ရေတွက်ပါသည်။ ၂၇ လုံးပြည့်လျှင် ပထမနက္ခတ်မှ ပြန်ဆက်ရေတွက်ပါသည်။</p>
+      </div>
+      <div id="mahinda-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 27 NAKSHATRA CATALOG & AUTHOR GUIDE -->
     <section id="view-catalog" hidden>
       <div class="panel controls">
         <h2>နက္ခတ် (၂၇) လုံး ပါဒ်ဇယား နှင့် ဆရာမင်းနိုင်၏ လမ်းညွှန်</h2>
@@ -256,6 +268,7 @@
     <button type="button" data-view="transit" aria-current="page"><span aria-hidden="true">◷</span>ကောဇာ</button>
     <button type="button" data-view="natal"><span aria-hidden="true">✦</span>မူလ+ကောဇာ</button>
     <button type="button" data-view="adhipati"><span aria-hidden="true">♛</span>အဓိပတိ</button>
+    <button type="button" data-view="mahinda"><span aria-hidden="true">✧</span>မဟိန္ဒ</button>
     <button type="button" data-view="catalog"><span aria-hidden="true">◈</span>၂၇ နက္ခတ်</button>
   </nav>
 </body>

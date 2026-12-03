@@ -27,6 +27,7 @@ import {
 } from './ephemeris.js';
 import { TOWNS } from './towns.js';
 
+const MAHINDA_POSITIONS = [4, 7, 10, 13, 16, 19, 22, 25];
 const STORAGE_KEY = 'uttama_noble_wealth_saved_charts_v1';
 const DEFAULT_TOWN_INDEX = Math.max(0, TOWNS.findIndex(t => t[1] === 'Yangon'));
 
@@ -704,6 +705,42 @@ function renderAdhipatiView() {
   });
 }
 
+function renderMahindaView() {
+  const selection = $('mahinda-janma-star').value;
+  const out = $('mahinda-output');
+  if (selection === '') {
+    out.innerHTML = '';
+    return;
+  }
+
+  const janmaIndex = Number(selection);
+  out.innerHTML = `
+    <section class="system-block">
+      <div class="system-block-header">
+        <h3>${NAKSHATRAS[janmaIndex]} ဇနမနက္ခတ်၏ မဟိန္ဒနက္ခတ်များ</h3>
+      </div>
+      <div class="system-block-body">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">ဇနမမှ ရေတွက်သည့်အလုံး</th>
+                <th scope="col">မဟိန္ဒနက္ခတ်</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${MAHINDA_POSITIONS.map(position => {
+                const index = (janmaIndex + position - 1) % NAKSHATRAS.length;
+                return `<tr><th scope="row">${toMM(position)} လုံးမြောက်</th><td>${NAKSHATRAS[index]}</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 function renderCatalogView() {
   const now = new Date();
   const currentMoon = computeTenPointChart(now).moonWindow;
@@ -862,7 +899,7 @@ function renderSavedDialog(query = '') {
 
 function switchView(nextView) {
   state.view = nextView;
-  ['transit', 'natal', 'adhipati', 'catalog'].forEach(v => {
+  ['transit', 'natal', 'adhipati', 'mahinda', 'catalog'].forEach(v => {
     $(`view-${v}`).hidden = v !== nextView;
   });
   document.querySelectorAll('.mode-tabs button').forEach(btn => {
@@ -874,6 +911,7 @@ function switchView(nextView) {
   });
   if (nextView === 'transit') renderTransitView();
   if (nextView === 'adhipati') renderAdhipatiView();
+  if (nextView === 'mahinda') renderMahindaView();
   if (nextView === 'catalog') renderCatalogView();
 }
 
@@ -888,9 +926,13 @@ function init() {
   populateTownSelect($('nt-city'), '', DEFAULT_TOWN_INDEX);
 
   // Populate Adhipati Janma Nakshatra dropdown
-  const janmaSel = $('adh-janma-star');
-  janmaSel.innerHTML = `<option value="">မရွေးထားပါ (အားလုံးသာ ကြည့်မည်)</option>` +
-    NAKSHATRAS.map((n, i) => `<option value="${i}">${toMM(i + 1)}။ ${n}နက္ခတ်</option>`).join('');
+  const janmaOptions = NAKSHATRAS.map((n, i) =>
+    `<option value="${i}">${toMM(i + 1)}။ ${n}နက္ခတ်</option>`,
+  ).join('');
+  $('adh-janma-star').innerHTML = '<option value="">မရွေးထားပါ (အားလုံးသာ ကြည့်မည်)</option>' + janmaOptions;
+  const mahindaSelect = $('mahinda-janma-star');
+  mahindaSelect.innerHTML = '<option value="">ဇနမနက္ခတ် ရွေးပါ</option>' + janmaOptions;
+  mahindaSelect.addEventListener('change', renderMahindaView);
   $('adh-me-year').value = String(state.adhipatiME);
 
   $('tr-city-search').addEventListener('input', e => {
@@ -981,6 +1023,7 @@ function init() {
       // Auto-sync Janma Nakshatra into Adhipati tab!
       state.adhipatiJanmaIdx = natalChart.points[2].nakIndex;
       $('adh-janma-star').value = String(state.adhipatiJanmaIdx);
+      mahindaSelect.value = String(state.adhipatiJanmaIdx);
 
       state.natalResult = {
         name: $('natal-name').value.trim(),
