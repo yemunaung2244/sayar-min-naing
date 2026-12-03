@@ -1,3 +1,4 @@
+import { MoonPhase } from './astronomy-engine.js';
 import {
   ADHIPATI_NOTES,
   AUTHOR_NOTES,
@@ -356,10 +357,10 @@ function renderNatalResult() {
     return;
   }
 
-  const { name, birthInstant, transitInstant, town, natalChart, transitChart } = res;
+  const { name, birthInstant, transitInstant, town, natalChart, transitChart, birthLunar, birthWeekday, adh } = res;
   const janmaMoon = natalChart.points[2];
-  const meYear = approxMyanmarEra(transitInstant);
-  const adh = computeAdhipatiSystem(meYear, transitInstant);
+  const meYear = adh.me;
+  const yadanapon = adh.yadanapon[birthWeekday];
   const janmaAdhLoc = adh.locateNakshatra(janmaMoon.nakIndex);
 
   const headerHtml = `
@@ -375,7 +376,10 @@ function renderNatalResult() {
         <span class="basis-chip">မွေးချိန် · <strong>${formatMyanmarDateTime(birthInstant)}</strong></span>
         <span class="basis-chip">မွေးဖွားရာမြို့ · <strong>${escapeHtml(town[0])}</strong></span>
         <span class="basis-chip">မူလလဂ် · <strong>${natalChart.points[0].rashiName} (${natalChart.points[0].nakName} ${toMM(natalChart.points[0].pada)} ပါဒ်)</strong></span>
-        <span class="basis-chip">ဇနမနက္ခတ် · <strong>${janmaMoon.nakName} (${toMM(meYear)} ခုနှစ် · ${janmaAdhLoc.label})</strong></span>
+        <span class="basis-chip">ဇနမနက္ခတ် · <strong>${janmaMoon.nakName} ${janmaMoon.padaName}</strong></span>
+        <span class="basis-chip">မွေးနေ့ · <strong>${yadanapon.dayName}</strong></span>
+        <span class="basis-chip">မွေးစဉ် လအခြမ်း · <strong>${birthLunar.label} · တိထိ ${toMM(birthLunar.tithi)}</strong></span>
+        <span class="basis-chip">အဓိပတိ ၉ ဌာန · <strong>${janmaAdhLoc.label} (${toMM(meYear)} ခုနှစ်)</strong></span>
       </div>
     </section>
 
@@ -454,7 +458,25 @@ function renderNatalResult() {
     `;
   }
 
-  out.innerHTML = headerHtml + bodyHtml;
+  const yearlyHtml = `
+    <section class="system-block">
+      <div class="system-block-header"><h3>နှစ်အလိုက်ရလဒ် · မြန်မာသက္ကရာဇ် ${toMM(meYear)}</h3></div>
+      <div class="system-block-body">
+        <div class="table-scroll">
+          <table class="data-table">
+            <tbody>
+              <tr><th scope="row">အဓိပတိနက္ခတ်</th><td>${adh.adhipatiName}</td></tr>
+              <tr><th scope="row">ရတနာပုံနက္ခတ် (${yadanapon.dayName})</th><td>${yadanapon.nakName}</td></tr>
+              <tr><th scope="row">အထွန်း</th><td>${formatFivefoldSummary(adh.ahtun)}</td></tr>
+              <tr><th scope="row">ပုတိ</th><td>${formatFivefoldSummary(adh.puti)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  `;
+  out.innerHTML = headerHtml + bodyHtml + yearlyHtml
+    + mahindaResultHtml(janmaMoon.nakIndex) + elementsResultHtml(janmaMoon.nakIndex, birthLunar.phase);
   out.querySelectorAll('.nt-switcher button').forEach(btn => {
     btn.addEventListener('click', () => {
       state.natalTab = btn.dataset.nt;
@@ -701,16 +723,28 @@ function renderAdhipatiView() {
   });
 }
 
+function formatFivefoldSummary(result) {
+  return [result.nakName + 'နက္ခတ်', result.rashiName + 'ရာသီ', result.tithiText,
+    result.planetName + 'ဂြိုဟ်', result.dayName].join(' · ');
+}
+
+function birthLunarDetails(instant) {
+  const elongation = MoonPhase(instant);
+  const waxing = elongation < 180;
+  return {
+    phase: waxing ? 'waxing' : 'waning',
+    label: waxing ? 'လဆန်းပိုင်း' : 'လကွယ်ပိုင်း (လဆုတ်)',
+    tithi: Math.floor((elongation % 180) / 12) + 1,
+  };
+}
+
 function renderMahindaView() {
   const selection = $('mahinda-janma-star').value;
-  const out = $('mahinda-output');
-  if (selection === '') {
-    out.innerHTML = '';
-    return;
-  }
+  $('mahinda-output').innerHTML = selection === '' ? '' : mahindaResultHtml(Number(selection));
+}
 
-  const janmaIndex = Number(selection);
-  out.innerHTML = `
+function mahindaResultHtml(janmaIndex) {
+  return `
     <section class="system-block">
       <div class="system-block-header">
         <h3>${NAKSHATRAS[janmaIndex]} ဇနမနက္ခတ်၏ မဟိန္ဒနက္ခတ်များ</h3>
@@ -755,14 +789,12 @@ const ELEMENT_PHASES = {
 
 function renderElementsView() {
   const star = $('elements-janma-star').value;
-  const phase = ELEMENT_PHASES[$('elements-phase').value];
-  const out = $('elements-output');
-  if (star === '' || !phase) {
-    out.innerHTML = '';
-    return;
-  }
+  const phase = $('elements-phase').value;
+  $('elements-output').innerHTML = star && phase ? elementsResultHtml(Number(star), phase) : '';
+}
 
-  const index = Number(star);
+function elementsResultHtml(index, phaseName) {
+  const phase = ELEMENT_PHASES[phaseName];
   // Reference bands are 1–5, 6–11, 12–16, 17–21, and 22–27.
   const band = [5, 11, 16, 21, 27].findIndex(end => index < end);
   const element = phase.order[band];
@@ -774,10 +806,10 @@ function renderElementsView() {
     ['အရောင်', phase.colors[element]],
     ['အရပ်မျက်နှာ', phase.directions[element]],
   ];
-  out.innerHTML = `
+  return `
     <section class="system-block">
       <div class="system-block-header">
-        <h3>${NAKSHATRAS[index]} ဇနမနက္ခတ် · ${ELEMENT_NAMES[element]}</h3>
+        <h3>ဓာတ်ငါးပါး · ${ELEMENT_NAMES[element]}</h3>
       </div>
       <div class="system-block-body">
         <table class="data-table">
@@ -1075,8 +1107,7 @@ function init() {
     fillPartsFromDate('nt-t', new Date());
   });
 
-  $('natal-form').addEventListener('submit', e => {
-    e.preventDefault();
+  function calculateNatal() {
     const errEl = $('natal-error');
     errEl.textContent = '';
     try {
@@ -1097,11 +1128,16 @@ function init() {
       const natalChart = computeTenPointChart(birthInstant, town[3], town[4]);
       const transitChart = computeTenPointChart(transitInstant, town[3], town[4]);
 
-      // Auto-sync Janma Nakshatra into Adhipati tab!
+      const birthLunar = birthLunarDetails(birthInstant);
+      const birthWeekday = new Date(Date.UTC(bDate.year, bDate.month - 1, bDate.day)).getUTCDay();
+      const adh = computeAdhipatiSystem(approxMyanmarEra(transitInstant), transitInstant);
+      state.adhipatiME = adh.me;
+      $('adh-me-year').value = String(adh.me);
       state.adhipatiJanmaIdx = natalChart.points[2].nakIndex;
       $('adh-janma-star').value = String(state.adhipatiJanmaIdx);
       mahindaSelect.value = String(state.adhipatiJanmaIdx);
       elementsSelect.value = String(state.adhipatiJanmaIdx);
+      $('elements-phase').value = birthLunar.phase;
 
       state.natalResult = {
         name: $('natal-name').value.trim(),
@@ -1110,12 +1146,26 @@ function init() {
         town,
         natalChart,
         transitChart,
+        birthLunar,
+        birthWeekday,
+        adh,
       };
       renderNatalResult();
     } catch (err) {
       errEl.textContent = err.message;
     }
+  }
+
+  const natalForm = $('natal-form');
+  natalForm.addEventListener('submit', e => {
+    e.preventDefault();
+    calculateNatal();
   });
+  for (const id of ['nt-b-day', 'nt-b-month', 'nt-b-year', 'nt-b-hour', 'nt-b-minute', 'nt-b-second', 'nt-b-period', 'nt-city']) {
+    $(id).addEventListener('change', () => {
+      if (natalForm.checkValidity()) calculateNatal();
+    });
+  }
 
   $('natal-save-btn').addEventListener('click', () => {
     const errEl = $('natal-error');
