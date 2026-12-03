@@ -7,7 +7,7 @@
   <meta name="description" content="ဆရာမင်းနိုင် နက္ခတ်မှတ်စု — ဥတ္တမ၊ သူတော်ကောင်းနဲ့ သူဌေး ပါဒ်တွက်စက် နှင့် အဓိပတိစသော နက္ခတ် (၉) ဌာန / အထွန်းနှင့် ပုတိ တွက်စက်">
   <title>ဆရာမင်းနိုင် · ဥတ္တမ၊ သူတော်ကောင်း၊ သူဌေး နှင့် အဓိပတိ ၉ ဌာန</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="bundle.js?v=yadanapon"></script>
+  <script defer src="bundle.js?v=yearly-views"></script>
 </head>
 <body>
   <header class="top">
@@ -180,14 +180,20 @@
     <section id="view-adhipati" hidden>
       <form id="adhipati-form" class="panel controls">
         <div class="controls-head">
-          <h2>အဓိပတိစသော နက္ခတ် (၉) ဌာန၊ ရတနာပုံနက္ခတ် နှင့် အထွန်း / ပုတိ တွက်စက်</h2>
+          <h2>နှစ်အလိုက် နက္ခတ်တွက်စက်</h2>
+        </div>
+
+        <div class="filter-pills" id="adh-result-modes" role="group" aria-label="တွက်စက် ရွေးရန်">
+          <button type="button" data-adh-mode="stations" aria-pressed="true" aria-controls="adhipati-output">အဓိပတိ ၉ ဌာန</button>
+          <button type="button" data-adh-mode="yadanapon" aria-pressed="false" aria-controls="adhipati-output">ရတနာပုံနက္ခတ်</button>
+          <button type="button" data-adh-mode="fivefold" aria-pressed="false" aria-controls="adhipati-output">အထွန်း / ပုတိ</button>
         </div>
 
         <div class="form-two-col">
           <label class="field">မြန်မာသက္ကရာဇ် (ME)
             <input id="adh-me-year" type="text" inputmode="numeric" maxlength="4" placeholder="ဥပမာ — ၁၃၈၈" required>
           </label>
-          <label class="field">မိမိ ဇနမနက္ခတ် စစ်ဆေးရန် (ရွေးချယ်နိုင်သည်)
+          <label class="field" id="adh-janma-field">မိမိ ဇနမနက္ခတ် စစ်ဆေးရန် (ရွေးချယ်နိုင်သည်)
             <select id="adh-janma-star"></select>
           </label>
         </div>
@@ -203,7 +209,6 @@
           <button class="janma-submit" type="submit"><span aria-hidden="true">✦</span> တွက်မည်</button>
         </div>
         <p id="adh-error" class="error-msg" role="status"></p>
-        <p class="hint">မြန်မာသက္ကရာဇ် − ၁၂၀၀ ÷ ၂၇ ဖြင့် အဓိပတိ (၉) ဌာနကိုလည်းကောင်း၊ မြန်မာသက္ကရာဇ် − ၄၉၈ နှင့် − ၄၈၉ ဖြင့် အထွန်း/ပုတိ (၅) မျိုးစီကိုလည်းကောင်း တွက်ချက်ပေးပါသည်။</p>
       </form>
 
       <div id="adhipati-output" aria-live="polite"></div>

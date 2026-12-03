@@ -10509,6 +10509,7 @@ const state = {
   natalTab: 'natal',
   adhipatiME: approxMyanmarEra(new Date()),
   adhipatiJanmaIdx: null,
+  adhipatiMode: 'stations',
   catalogFilter: 'all',
   catalogQuery: '',
 };
@@ -11004,7 +11005,7 @@ function renderAdhipatiView() {
         <h3 id="yadanapon-heading">ရတနာပုံနက္ခတ်</h3>
       </div>
       <div class="system-block-body">
-        <p>ရွေးထားသော မြန်မာသက္ကရာဇ်၏ အဓိပတိနက္ခတ်မှ မွေးနေ့အလိုက် တွက်ထားပါသည်။ မွေးနှစ်အတွက် သိလိုပါက မိမိမွေးသည့် မြန်မာသက္ကရာဇ်ကို ထည့်ပါ။</p>
+        <p>မြန်မာသက္ကရာဇ် ${toMM(adh.me)} ခုနှစ်၏ အဓိပတိနက္ခတ် <strong>${adh.adhipatiName}</strong> မှ မွေးနေ့အလိုက် တွက်ထားပါသည်။ မွေးနှစ်အတွက် သိလိုပါက မိမိမွေးသည့် မြန်မာသက္ကရာဇ်ကို ထည့်ပါ။</p>
         <div class="table-scroll">
           <table class="data-table">
             <thead>
@@ -11032,7 +11033,7 @@ function renderAdhipatiView() {
   const stationsTableHtml = `
     <section class="system-block">
       <div class="system-block-header">
-        <h3><span class="system-num">၁</span> အဓိပတိစသော နက္ခတ် (၉) ဌာန နှင့် အကူးနက္ခတ် (၁၈) လုံး</h3>
+        <h3>အဓိပတိစသော နက္ခတ် (၉) ဌာန နှင့် အကူးနက္ခတ် (၁၈) လုံး</h3>
         <span class="pill neutral">သီရိ (${toMM(adh.thiriStation.nakNum)}) + ၃ = အဓိပတိ (${toMM(adh.adhipatiNum)}) ✓</span>
       </div>
       <div class="system-block-body">
@@ -11089,7 +11090,7 @@ function renderAdhipatiView() {
   const fivefoldHtml = `
     <section class="system-block">
       <div class="system-block-header">
-        <h3><span class="system-num">၂</span> ရှေးမြန်မာ့မူ — အထွန်း (ME − ၄၉၈) နှင့် ပုတိ (ME − ၄၈၉) ငါးမျိုးစီ</h3>
+        <h3>မြန်မာသက္ကရာဇ် ${toMM(adh.me)} · အထွန်း (ME − ၄၉၈) နှင့် ပုတိ (ME − ၄၈၉) ငါးမျိုးစီ</h3>
       </div>
       <div class="system-block-body">
         <div class="table-scroll">
@@ -11140,7 +11141,7 @@ function renderAdhipatiView() {
   const notesHtml = `
     <section class="system-block">
       <div class="system-block-header">
-        <h3><span class="system-num">၃</span> ဆရာမင်းနိုင်၏ ကျမ်းပါရှင်းလင်းချက်</h3>
+        <h3>ဆရာမင်းနိုင်၏ ကျမ်းပါရှင်းလင်းချက်</h3>
       </div>
       <div class="system-block-body">
         <div class="notes-list">
@@ -11155,7 +11156,16 @@ function renderAdhipatiView() {
     </section>
   `;
 
-  out.innerHTML = overviewHtml + yadanaponHtml + stationsTableHtml + fivefoldHtml + notesHtml;
+  const results = {
+    stations: overviewHtml + stationsTableHtml + notesHtml,
+    yadanapon: yadanaponHtml,
+    fivefold: fivefoldHtml,
+  };
+  out.innerHTML = results[state.adhipatiMode];
+  $('adh-janma-field').hidden = state.adhipatiMode !== 'stations';
+  document.querySelectorAll('#adh-result-modes button').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.adhMode === state.adhipatiMode));
+  });
 
   // Update quick-year active pills
   document.querySelectorAll('#adh-quick-years button').forEach(btn => {
@@ -11497,6 +11507,13 @@ function init() {
     }
     state.adhipatiME = num;
     renderAdhipatiView();
+  });
+
+  document.querySelectorAll('#adh-result-modes button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.adhipatiMode = btn.dataset.adhMode;
+      $('adhipati-form').requestSubmit();
+    });
   });
 
   $('adh-janma-star').addEventListener('change', e => {
