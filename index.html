@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#dff3ff">
   <meta name="description" content="ဆရာမင်းနိုင် နက္ခတ်မှတ်စု — ဥတ္တမ၊ သူတော်ကောင်းနဲ့ သူဌေး ပါဒ်တွက်စက် နှင့် အဓိပတိစသော နက္ခတ် (၉) ဌာန / အထွန်းနှင့် ပုတိ တွက်စက်">
   <title>ဆရာမင်းနိုင် · ဥတ္တမ၊ သူတော်ကောင်း၊ သူဌေး နှင့် အဓိပတိ ၉ ဌာန</title>
-  <link rel="stylesheet" href="style.css?v=elements">
-  <script defer src="bundle.js?v=elements"></script>
+  <link rel="stylesheet" href="style.css?v=main-menu">
+  <script defer src="bundle.js?v=main-menu"></script>
 </head>
 <body>
   <header class="top">
     <div class="shell nav">
-      <a class="brand" href="#transit">
+      <a class="brand" href="#home">
         <span class="brand-mark" aria-hidden="true">✦</span>
         <span>ဆရာမင်းနိုင် · နက္ခတ်တွက်စက်</span>
       </a>
@@ -27,26 +27,50 @@
   </header>
 
   <main class="shell">
-    <section class="hero">
-      <div class="hero-icon" aria-hidden="true">♛</div>
-      <div>
-        <p class="eyebrow">ဆရာမင်းနိုင် · နက္ခတ်မှတ်စု</p>
-        <h1>ဥတ္တမ၊ သူတော်ကောင်း၊ သူဌေး နှင့် အဓိပတိစသော နက္ခတ်များ</h1>
-        <p><strong>ဝဂ္ဂုတ္တမ၊ သူတော်ကောင်း၊ သူဌေး</strong> နက္ခတ်ပါဒ်တွက်စက် (ကောဇာစန်း အခါရှာ + မူလ/ကောဇာ ၁၀ မျိုး) နှင့် <strong>အဓိပတိစသော နက္ခတ် (၉) ဌာန</strong> (အတက် ၅ ချက် / အပုပ် ၄ ချက် / အကူး / အထွန်း နှင့် ပုတိ ၅ မျိုးစီ) တို့ကို တစ်နေရာတည်းတွင် အတိအကျ တွက်ချက်ကြည့်ရှုနိုင်ပါသည်။</p>
+    <section id="view-home" aria-labelledby="home-heading">
+      <h1 id="home-heading" tabindex="-1">နက္ခတ်တွက်စက်များ</h1>
+      <div class="tool-grid">
+        <button type="button" class="tool-button" data-view="transit">
+          <span class="tool-icon" aria-hidden="true">◷</span>
+          <span><strong>ကောဇာ / အခါရှာ</strong><small>လက်ရှိစန်းနှင့် နက္ခတ်ပါဒ် အချိန်ရှာရန်</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="natal">
+          <span class="tool-icon" aria-hidden="true">✦</span>
+          <span><strong>မူလ + ကောဇာ</strong><small>မွေးဇာတာနှင့် ကောဇာဇာတာ တွက်ရန်</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="adhipati">
+          <span class="tool-icon" aria-hidden="true">♛</span>
+          <span><strong>အဓိပတိ ၉ ဌာန</strong><small>မြန်မာသက္ကရာဇ်အလိုက် နက္ခတ် ၉ ဌာန</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="yadanapon">
+          <span class="tool-icon" aria-hidden="true">◆</span>
+          <span><strong>ရတနာပုံနက္ခတ်</strong><small>မြန်မာသက္ကရာဇ်နှင့် မွေးနေ့အလိုက်</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="fivefold">
+          <span class="tool-icon" aria-hidden="true">◐</span>
+          <span><strong>အထွန်း / ပုတိ</strong><small>အထွန်းနှင့် ပုတိ ငါးမျိုးစီကို ယှဉ်ကြည့်ရန်</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="mahinda">
+          <span class="tool-icon" aria-hidden="true">✧</span>
+          <span><strong>မဟိန္ဒနက္ခတ်</strong><small>ဇနမနက္ခတ်မှ မဟိန္ဒနက္ခတ် ရှစ်လုံး</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="elements">
+          <span class="tool-icon" aria-hidden="true">◇</span>
+          <span><strong>ဓာတ်ငါးပါး</strong><small>ဇနမနက္ခတ်နှင့် လအခြမ်းအလိုက်</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="catalog">
+          <span class="tool-icon" aria-hidden="true">◈</span>
+          <span><strong>၂၇ နက္ခတ် / လမ်းညွှန်</strong><small>နက္ခတ်၊ ပါဒ်နှင့် ကျမ်းပါရှင်းလင်းချက်</small></span>
+        </button>
       </div>
     </section>
 
-    <nav class="mode-tabs" aria-label="အဓိက မီနူး">
-      <button type="button" data-view="transit" aria-pressed="true">ကောဇာ / အခါရှာ</button>
-      <button type="button" data-view="natal" aria-pressed="false">မူလ + ကောဇာ</button>
-      <button type="button" data-view="adhipati" aria-pressed="false">အဓိပတိ ၉ ဌာန</button>
-      <button type="button" data-view="mahinda" aria-pressed="false">မဟိန္ဒနက္ခတ်</button>
-      <button type="button" data-view="elements" aria-pressed="false">ဓာတ်ငါးပါး</button>
-      <button type="button" data-view="catalog" aria-pressed="false">၂၇ နက္ခတ်/လမ်းညွှန်</button>
-    </nav>
+    <div class="tool-navigation" id="tool-navigation" hidden>
+      <button type="button" class="akha-edit" data-view="home"><span aria-hidden="true">←</span> ပင်မစာမျက်နှာ</button>
+    </div>
 
     <!-- VIEW 1: TRANSIT & MOON ELECTIONAL TIMING -->
-    <section id="view-transit">
+    <section id="view-transit" hidden>
       <form id="transit-form" class="panel controls">
         <div class="controls-head">
           <h2>ကောဇာ / အခါဇာတာ အချိန်သတ်မှတ်ရန်</h2>
@@ -182,13 +206,7 @@
     <section id="view-adhipati" hidden>
       <form id="adhipati-form" class="panel controls">
         <div class="controls-head">
-          <h2>နှစ်အလိုက် နက္ခတ်တွက်စက်</h2>
-        </div>
-
-        <div class="filter-pills" id="adh-result-modes" role="group" aria-label="တွက်စက် ရွေးရန်">
-          <button type="button" data-adh-mode="stations" aria-pressed="true" aria-controls="adhipati-output">အဓိပတိ ၉ ဌာန</button>
-          <button type="button" data-adh-mode="yadanapon" aria-pressed="false" aria-controls="adhipati-output">ရတနာပုံနက္ခတ်</button>
-          <button type="button" data-adh-mode="fivefold" aria-pressed="false" aria-controls="adhipati-output">အထွန်း / ပုတိ</button>
+          <h2 id="yearly-tool-heading">အဓိပတိ ၉ ဌာန</h2>
         </div>
 
         <div class="form-two-col">
@@ -284,13 +302,5 @@
     <div id="saved-list"></div>
   </dialog>
 
-  <nav class="page-tabs" aria-label="အောက်ခြေ မီနူး">
-    <button type="button" data-view="transit" aria-current="page"><span aria-hidden="true">◷</span>ကောဇာ</button>
-    <button type="button" data-view="natal"><span aria-hidden="true">✦</span>မူလ+ကောဇာ</button>
-    <button type="button" data-view="adhipati"><span aria-hidden="true">♛</span>အဓိပတိ</button>
-    <button type="button" data-view="mahinda"><span aria-hidden="true">✧</span>မဟိန္ဒ</button>
-    <button type="button" data-view="elements"><span aria-hidden="true">◇</span>ဓာတ်</button>
-    <button type="button" data-view="catalog"><span aria-hidden="true">◈</span>၂၇ နက္ခတ်</button>
-  </nav>
 </body>
 </html>

@@ -36,7 +36,7 @@
 html { touch-action: pan-x pan-y; }
 body {
   margin: 0;
-  padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
   background: var(--paper);
   color: var(--ink);
 }
@@ -127,68 +127,51 @@ h1, h2, h3, h4 { line-height: 1.5; }
 }
 .save-chart-link:hover { background: #ccecff; }
 
-/* Hero (MinAstro style) */
-.hero {
-  margin-block: 20px 18px;
-  padding: clamp(20px, 4vw, 36px);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(14px, 3vw, 28px);
-  align-items: center;
-  color: var(--ink);
-  border-radius: 22px;
-  border: 1px solid var(--line);
-  background: radial-gradient(ellipse at 90% 12%, #f6fcff, transparent 58%), var(--night);
-}
-.hero-icon {
-  display: grid;
-  place-items: center;
-  width: clamp(56px, 9vw, 82px);
-  height: clamp(56px, 9vw, 82px);
-  border-radius: 18px;
-  background: linear-gradient(135deg, #15547b, #23729d);
-  color: #fff;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  box-shadow: 0 8px 20px #15547b2b;
-}
 .eyebrow {
   font-size: .84rem;
   font-weight: 750;
   color: var(--sky-accent);
 }
-.hero h1 {
-  font-size: clamp(1.4rem, 3.5vw, 2.25rem);
-  margin-block: 2px 6px;
-}
-.hero p {
-  color: var(--muted);
-  max-width: 50rem;
-  font-size: .92rem;
-}
 
-/* Mode Tabs (MinAstro style) */
-.mode-tabs {
+#view-home {
+  padding-block: clamp(20px, 4vw, 40px);
+}
+#home-heading {
+  margin-bottom: 18px;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+}
+.tool-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  margin-block: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
-.mode-tabs button {
-  padding: 11px 8px;
+.tool-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 88px;
+  padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+}
+.tool-button:hover { background: var(--tint); border-color: var(--sky-accent); }
+.tool-button strong, .tool-button small { display: block; }
+.tool-button small { color: var(--muted); margin-top: 3px; }
+.tool-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--night);
   color: var(--sky-accent);
-  font-weight: 750;
-  font-size: .92rem;
-  transition: background .15s, color .15s, border-color .15s;
+  font-size: 1.2rem;
 }
-.mode-tabs button:hover { background: var(--tint); }
-.mode-tabs button[aria-pressed="true"] {
-  background: var(--sky-accent);
-  border-color: var(--sky-accent);
-  color: #fff;
-}
+.tool-navigation { padding-block: 14px 2px; }
 
 /* Panels & Forms (MinAstro style) */
 .panel {
@@ -727,52 +710,13 @@ dialog.app-dialog::backdrop { background: #142e4577; }
 }
 .alert-card strong { color: #8c1d40; }
 
-/* Bottom Page Tabs (MinAstro .page-tabs) */
-.page-tabs {
-  position: fixed;
-  z-index: 9;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 4px;
-  padding: 8px max(12px, calc((100vw - 560px) / 2)) calc(8px + env(safe-area-inset-bottom));
-  border-top: 1px solid #b9d8ea;
-  background: #f5fbfff5;
-  box-shadow: 0 -5px 22px #15476b14;
-  backdrop-filter: blur(14px);
-}
-.page-tabs button {
-  display: grid;
-  justify-items: center;
-  gap: 1px;
-  min-height: 52px;
-  padding: 4px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--muted);
-  font-size: .8rem;
-  font-weight: 700;
-}
-.page-tabs button span { font-size: 1.15rem; line-height: 1.2; }
-.page-tabs button[aria-current="page"] {
-  background: #ccecff;
-  color: #15547b;
-  font-weight: 800;
-}
-
 @media (max-width: 900px) {
   .entries-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 670px) {
   .shell { width: calc(100% - 24px); }
-  .hero { grid-template-columns: 1fr; gap: 10px; padding: 18px; }
-  .hero-icon { width: 52px; height: 52px; font-size: 1.6rem; }
+  .tool-grid { grid-template-columns: 1fr; }
   .form-two-col, .power-summary-grid, .entries-grid { grid-template-columns: 1fr; }
-  .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mode-tabs button { font-size: .82rem; padding: 9px 4px; }
   .nt-switcher button { font-size: .8rem; padding: 8px 4px; }
   .system-block-body { padding: 12px; }
 }

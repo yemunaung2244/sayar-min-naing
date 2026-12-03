@@ -10501,7 +10501,7 @@ const STORAGE_KEY = 'uttama_noble_wealth_saved_charts_v1';
 const DEFAULT_TOWN_INDEX = Math.max(0, TOWNS.findIndex(t => t[1] === 'Yangon'));
 
 const state = {
-  view: 'transit',
+  view: 'home',
   transitMode: 'live',
   transitCustomInstant: null,
   upcomingFilter: 'all',
@@ -11164,10 +11164,6 @@ function renderAdhipatiView() {
   };
   out.innerHTML = results[state.adhipatiMode];
   $('adh-janma-field').hidden = state.adhipatiMode !== 'stations';
-  document.querySelectorAll('#adh-result-modes button').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.adhMode === state.adhipatiMode));
-  });
-
   // Update quick-year active pills
   document.querySelectorAll('#adh-quick-years button').forEach(btn => {
     btn.setAttribute('aria-pressed', String(Number(btn.dataset.me) === adh.me));
@@ -11405,7 +11401,7 @@ function renderSavedDialog(query = '') {
       $('nt-city-search').value = '';
       populateTownSelect($('nt-city'), '', target.townIdx ?? DEFAULT_TOWN_INDEX);
       $('saved-dialog').close();
-      switchView('natal');
+      navigateTo('natal');
       $('natal-form').requestSubmit();
     });
   });
@@ -11419,23 +11415,46 @@ function renderSavedDialog(query = '') {
   });
 }
 
+const YEARLY_TOOLS = {
+  adhipati: { mode: 'stations', title: 'အဓိပတိ ၉ ဌာန' },
+  yadanapon: { mode: 'yadanapon', title: 'ရတနာပုံနက္ခတ်' },
+  fivefold: { mode: 'fivefold', title: 'အထွန်း / ပုတိ' },
+};
+const TOOL_SECTIONS = ['home', 'transit', 'natal', 'adhipati', 'mahinda', 'elements', 'catalog'];
+
+function navigateTo(view) {
+  const hash = '#' + view;
+  if (location.hash !== hash) location.hash = hash;
+}
+
 function switchView(nextView) {
+  const yearly = Object.hasOwn(YEARLY_TOOLS, nextView) ? YEARLY_TOOLS[nextView] : null;
+  const section = yearly ? 'adhipati' : nextView;
   state.view = nextView;
-  ['transit', 'natal', 'adhipati', 'mahinda', 'elements', 'catalog'].forEach(v => {
-    $(`view-${v}`).hidden = v !== nextView;
+  TOOL_SECTIONS.forEach(view => {
+    $(`view-${view}`).hidden = view !== section;
   });
-  document.querySelectorAll('.mode-tabs button').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.view === nextView));
-  });
-  document.querySelectorAll('.page-tabs button').forEach(btn => {
-    if (btn.dataset.view === nextView) btn.setAttribute('aria-current', 'page');
-    else btn.removeAttribute('aria-current');
-  });
-  if (nextView === 'transit') renderTransitView();
-  if (nextView === 'adhipati') renderAdhipatiView();
-  if (nextView === 'mahinda') renderMahindaView();
-  if (nextView === 'elements') renderElementsView();
-  if (nextView === 'catalog') renderCatalogView();
+  $('tool-navigation').hidden = section === 'home';
+
+  if (yearly) {
+    state.adhipatiMode = yearly.mode;
+    $('yearly-tool-heading').textContent = yearly.title;
+    renderAdhipatiView();
+  }
+  if (section === 'transit') renderTransitView();
+  if (section === 'mahinda') renderMahindaView();
+  if (section === 'elements') renderElementsView();
+  if (section === 'catalog') renderCatalogView();
+
+  const heading = $(`view-${section}`).querySelector('h1, h2');
+  heading.setAttribute('tabindex', '-1');
+  heading.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function syncToolRoute() {
+  const route = location.hash.slice(1);
+  switchView(TOOL_SECTIONS.includes(route) || Object.hasOwn(YEARLY_TOOLS, route) ? route : 'home');
 }
 
 function updateLiveClock() {
@@ -11473,9 +11492,9 @@ function init() {
     populateTownSelect($('nt-city'), e.target.value, DEFAULT_TOWN_INDEX);
   });
 
-  // View switchers (top tabs + bottom nav)
+  // Home launcher and return button
   document.querySelectorAll('[data-view]').forEach(btn => {
-    btn.addEventListener('click', () => switchView(btn.dataset.view));
+    btn.addEventListener('click', () => navigateTo(btn.dataset.view));
   });
 
   // Transit mode select
@@ -11599,7 +11618,7 @@ function init() {
   });
 
   // Adhipati form & controls
-  function submitAdhipati(mode = state.adhipatiMode) {
+  function submitAdhipati() {
     const raw = fromMM($('adh-me-year').value).trim();
     const num = Number(raw);
     if (!Number.isInteger(num) || num < 500 || num > 3000) {
@@ -11607,17 +11626,12 @@ function init() {
       return;
     }
     state.adhipatiME = num;
-    state.adhipatiMode = mode;
     renderAdhipatiView();
   }
 
   $('adhipati-form').addEventListener('submit', e => {
     e.preventDefault();
     submitAdhipati();
-  });
-
-  document.querySelectorAll('#adh-result-modes button').forEach(btn => {
-    btn.addEventListener('click', () => submitAdhipati(btn.dataset.adhMode));
   });
 
   $('adh-janma-star').addEventListener('change', e => {
@@ -11667,7 +11681,8 @@ function init() {
     }
   }, 60000);
 
-  renderTransitView();
+  window.addEventListener('hashchange', syncToolRoute);
+  syncToolRoute();
 }
 
 document.addEventListener('DOMContentLoaded', init);
