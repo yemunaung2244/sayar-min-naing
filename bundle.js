@@ -11497,8 +11497,7 @@ function init() {
   });
 
   // Adhipati form & controls
-  $('adhipati-form').addEventListener('submit', e => {
-    e.preventDefault();
+  function submitAdhipati(mode = state.adhipatiMode) {
     const raw = fromMM($('adh-me-year').value).trim();
     const num = Number(raw);
     if (!Number.isInteger(num) || num < 500 || num > 3000) {
@@ -11506,14 +11505,17 @@ function init() {
       return;
     }
     state.adhipatiME = num;
+    state.adhipatiMode = mode;
     renderAdhipatiView();
+  }
+
+  $('adhipati-form').addEventListener('submit', e => {
+    e.preventDefault();
+    submitAdhipati();
   });
 
   document.querySelectorAll('#adh-result-modes button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.adhipatiMode = btn.dataset.adhMode;
-      $('adhipati-form').requestSubmit();
-    });
+    btn.addEventListener('click', () => submitAdhipati(btn.dataset.adhMode));
   });
 
   $('adh-janma-star').addEventListener('change', e => {
