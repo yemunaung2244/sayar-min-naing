@@ -741,6 +741,59 @@ function renderMahindaView() {
   `;
 }
 
+const ELEMENT_NAMES = ['ပထဝီဓာတ်', 'အာပေါဓာတ်', 'တေဇောဓာတ်', 'ဝါယောဓာတ်', 'အာကာသဓာတ်'];
+const ELEMENT_PHASES = {
+  waxing: {
+    order: [0, 1, 2, 3, 4],
+    friends: [[2, 3], [4, 3], [0, 4], [1, 0], [1, 2]],
+    colors: ['အဖြူ', 'ရွှေရောင်', 'အနီ', 'အစိမ်း', 'အနက်'],
+    directions: ['အရှေ့', 'တောင်', 'အနောက် သို့မဟုတ် မြောက်', 'မြောက် သို့မဟုတ် အရှေ့မြောက်', 'အလယ်ဗဟိုနှင့် အမိုးအကာမရှိသော နေရာများ'],
+  },
+  waning: {
+    order: [4, 3, 2, 1, 0],
+    friends: [[1, 3], [0, 4], [3, 4], [2, 0], [1, 2]],
+    colors: ['အနက်', 'အနီ', 'ရွှေရောင်', 'အဖြူ', 'အစိမ်း'],
+    directions: ['အရှေ့', 'မြောက်', 'တောင် သို့မဟုတ် အနောက်တောင်', 'အလယ်ဗဟိုနှင့် အမိုးအကာမရှိသော နေရာများ', 'အနောက်'],
+  },
+};
+
+function renderElementsView() {
+  const star = $('elements-janma-star').value;
+  const phase = ELEMENT_PHASES[$('elements-phase').value];
+  const out = $('elements-output');
+  if (star === '' || !phase) {
+    out.innerHTML = '';
+    return;
+  }
+
+  const index = Number(star);
+  // Reference bands are 1–5, 6–11, 12–16, 17–21, and 22–27.
+  const band = [5, 11, 16, 21, 27].findIndex(end => index < end);
+  const element = phase.order[band];
+  const friends = phase.friends[element];
+  const enemies = ELEMENT_NAMES.filter((_, i) => i !== element && !friends.includes(i));
+  const rows = [
+    ['မိတ်ဓာတ်', friends.map(i => ELEMENT_NAMES[i]).join('၊ ')],
+    ['ရန်ဓာတ်', enemies.join('၊ ')],
+    ['အရောင်', phase.colors[element]],
+    ['အရပ်မျက်နှာ', phase.directions[element]],
+  ];
+  out.innerHTML = `
+    <section class="system-block">
+      <div class="system-block-header">
+        <h3>${NAKSHATRAS[index]} ဇနမနက္ခတ် · ${ELEMENT_NAMES[element]}</h3>
+      </div>
+      <div class="system-block-body">
+        <table class="data-table">
+          <tbody>
+            ${rows.map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
 function renderCatalogView() {
   const now = new Date();
   const currentMoon = computeTenPointChart(now).moonWindow;
@@ -899,7 +952,7 @@ function renderSavedDialog(query = '') {
 
 function switchView(nextView) {
   state.view = nextView;
-  ['transit', 'natal', 'adhipati', 'mahinda', 'catalog'].forEach(v => {
+  ['transit', 'natal', 'adhipati', 'mahinda', 'elements', 'catalog'].forEach(v => {
     $(`view-${v}`).hidden = v !== nextView;
   });
   document.querySelectorAll('.mode-tabs button').forEach(btn => {
@@ -912,6 +965,7 @@ function switchView(nextView) {
   if (nextView === 'transit') renderTransitView();
   if (nextView === 'adhipati') renderAdhipatiView();
   if (nextView === 'mahinda') renderMahindaView();
+  if (nextView === 'elements') renderElementsView();
   if (nextView === 'catalog') renderCatalogView();
 }
 
@@ -933,6 +987,10 @@ function init() {
   const mahindaSelect = $('mahinda-janma-star');
   mahindaSelect.innerHTML = '<option value="">ဇနမနက္ခတ် ရွေးပါ</option>' + janmaOptions;
   mahindaSelect.addEventListener('change', renderMahindaView);
+  const elementsSelect = $('elements-janma-star');
+  elementsSelect.innerHTML = '<option value="">ဇနမနက္ခတ် ရွေးပါ</option>' + janmaOptions;
+  elementsSelect.addEventListener('change', renderElementsView);
+  $('elements-phase').addEventListener('change', renderElementsView);
   $('adh-me-year').value = String(state.adhipatiME);
 
   $('tr-city-search').addEventListener('input', e => {
@@ -1024,6 +1082,7 @@ function init() {
       state.adhipatiJanmaIdx = natalChart.points[2].nakIndex;
       $('adh-janma-star').value = String(state.adhipatiJanmaIdx);
       mahindaSelect.value = String(state.adhipatiJanmaIdx);
+      elementsSelect.value = String(state.adhipatiJanmaIdx);
 
       state.natalResult = {
         name: $('natal-name').value.trim(),

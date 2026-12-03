@@ -169,7 +169,7 @@ h1, h2, h3, h4 { line-height: 1.5; }
 /* Mode Tabs (MinAstro style) */
 .mode-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
   margin-block: 16px;
 }
@@ -735,7 +735,7 @@ dialog.app-dialog::backdrop { background: #142e4577; }
   left: 0;
   right: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 4px;
   padding: 8px max(12px, calc((100vw - 560px) / 2)) calc(8px + env(safe-area-inset-bottom));
   border-top: 1px solid #b9d8ea;
@@ -771,6 +771,7 @@ dialog.app-dialog::backdrop { background: #142e4577; }
   .hero { grid-template-columns: 1fr; gap: 10px; padding: 18px; }
   .hero-icon { width: 52px; height: 52px; font-size: 1.6rem; }
   .form-two-col, .power-summary-grid, .entries-grid { grid-template-columns: 1fr; }
+  .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mode-tabs button { font-size: .82rem; padding: 9px 4px; }
   .nt-switcher button { font-size: .8rem; padding: 8px 4px; }
   .system-block-body { padding: 12px; }
