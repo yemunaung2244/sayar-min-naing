@@ -1,4 +1,4 @@
-import { MoonPhase } from './astronomy-engine.js';
+import { Body, MoonPhase, Observer, SearchRiseSet } from './astronomy-engine.js';
 import {
   ADHIPATI_NOTES,
   AUTHOR_NOTES,
@@ -24,6 +24,7 @@ import {
   mstToDate,
   parse12Hour,
   parseDateParts,
+  planetSidereal,
   toMM,
 } from './ephemeris.js';
 import { TOWNS } from './towns.js';
@@ -477,7 +478,8 @@ function renderNatalResult() {
   `;
   out.innerHTML = headerHtml + bodyHtml + yearlyHtml
     + mahindaResultHtml(janmaMoon.nakIndex) + elementsResultHtml(janmaMoon.nakIndex, birthLunar.phase)
-    + islandResultHtml(janmaMoon);
+    + islandResultHtml(janmaMoon)
+    + raviResultHtml('မွေးချိန် ရဝိယုဂ်', natalChart.points[1].lon, janmaMoon.lon);
   out.querySelectorAll('.nt-switcher button').forEach(btn => {
     btn.addEventListener('click', () => {
       state.natalTab = btn.dataset.nt;
@@ -891,6 +893,59 @@ function renderIslandsView() {
   `).join('');
 }
 
+const RAVI_POSITIONS = [4, 6, 9, 10, 13, 20];
+
+function raviResultHtml(title, sunLongitude, moonLongitude, context = '') {
+  const sunIndex = Math.floor(sunLongitude * NAKSHATRAS.length / 360);
+  const moonIndex = Math.floor(moonLongitude * NAKSHATRAS.length / 360);
+  const position = (moonIndex - sunIndex + NAKSHATRAS.length) % NAKSHATRAS.length + 1;
+  const active = RAVI_POSITIONS.includes(position);
+  return `
+    <section class="system-block">
+      <div class="system-block-header">
+        <h3>${title}</h3>
+        <span class="pill ${active ? 'good' : 'neutral'}">${active ? 'ရဝိယုဂ် ရှိသည်' : 'ရဝိယုဂ် မရှိပါ'}</span>
+      </div>
+      <div class="system-block-body">
+        ${context}
+        <div class="basis-chips">
+          <span class="basis-chip">နေစီးနက္ခတ် · <strong>${NAKSHATRAS[sunIndex]}</strong></span>
+          <span class="basis-chip">စန်းနက္ခတ် · <strong>${NAKSHATRAS[moonIndex]}</strong></span>
+          <span class="basis-chip">နေစီးမှ · <strong>${toMM(position)} လုံးမြောက်</strong></span>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderRaviView() {
+  const date = $('ravi-date').value;
+  const city = $('ravi-city');
+  const out = $('ravi-output');
+  if (!date || city.value === '') {
+    out.innerHTML = '';
+    return;
+  }
+
+  try {
+    const [year, month, day] = date.split('-').map(Number);
+    parseDateParts(day, month, year);
+    const midnight = mstToDate(year, month, day, 0, 0);
+    const { town } = getTownBySelect(city);
+    const sunrise = SearchRiseSet(Body.Sun, new Observer(town[3], town[4], 0), 1, midnight, 1)?.date;
+    if (!sunrise || mstParts(sunrise).iso.slice(0, 10) !== date) {
+      out.textContent = 'ရွေးထားသောရက်အတွက် နေထွက်ချိန် မတွေ့ပါ။';
+      return;
+    }
+
+    const details = `<p>${escapeHtml(town[0])} · နေထွက်ချိန် ${formatMyanmarDateTime(sunrise, true)} (မြန်မာစံတော်ချိန်)</p>`;
+    out.innerHTML = raviResultHtml('နေထွက်ချိန် ရဝိယုဂ်', planetSidereal('sun', sunrise),
+      planetSidereal('moon', sunrise), details);
+  } catch (error) {
+    out.textContent = error instanceof Error ? error.message : String(error);
+  }
+}
+
 function renderCatalogView() {
   const now = new Date();
   const currentMoon = computeTenPointChart(now).moonWindow;
@@ -1052,7 +1107,7 @@ const YEARLY_TOOLS = {
   yadanapon: { mode: 'yadanapon', title: 'ရတနာပုံနက္ခတ်' },
   fivefold: { mode: 'fivefold', title: 'အထွန်း / ပုတိ' },
 };
-const TOOL_SECTIONS = ['home', 'transit', 'natal', 'adhipati', 'mahinda', 'elements', 'islands', 'catalog'];
+const TOOL_SECTIONS = ['home', 'transit', 'natal', 'adhipati', 'mahinda', 'elements', 'islands', 'ravi', 'catalog'];
 
 function navigateTo(view) {
   const hash = '#' + view;
@@ -1077,6 +1132,7 @@ function switchView(nextView) {
   if (section === 'mahinda') renderMahindaView();
   if (section === 'elements') renderElementsView();
   if (section === 'islands') renderIslandsView();
+  if (section === 'ravi') renderRaviView();
   if (section === 'catalog') renderCatalogView();
 
   const heading = $(`view-${section}`).querySelector('h1, h2');
@@ -1099,6 +1155,20 @@ function init() {
   // Populate town selects
   populateTownSelect($('tr-city'), '', DEFAULT_TOWN_INDEX);
   populateTownSelect($('nt-city'), '', DEFAULT_TOWN_INDEX);
+  const raviCity = $('ravi-city');
+  const raviDate = $('ravi-date');
+  populateTownSelect(raviCity, '', DEFAULT_TOWN_INDEX);
+  raviDate.value = mstParts().iso.slice(0, 10);
+  $('ravi-city-search').addEventListener('input', e => {
+    populateTownSelect(raviCity, e.target.value, DEFAULT_TOWN_INDEX);
+    renderRaviView();
+  });
+  raviCity.addEventListener('change', renderRaviView);
+  raviDate.addEventListener('change', renderRaviView);
+  $('ravi-form').addEventListener('submit', e => {
+    e.preventDefault();
+    renderRaviView();
+  });
 
   // Populate Adhipati Janma Nakshatra dropdown
   const janmaOptions = NAKSHATRAS.map((n, i) =>

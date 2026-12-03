@@ -7,7 +7,7 @@
   <meta name="description" content="ဆရာမင်းနိုင် နက္ခတ်မှတ်စု — ဥတ္တမ၊ သူတော်ကောင်းနဲ့ သူဌေး ပါဒ်တွက်စက် နှင့် အဓိပတိစသော နက္ခတ် (၉) ဌာန / အထွန်းနှင့် ပုတိ တွက်စက်">
   <title>ဆရာမင်းနိုင် · ဥတ္တမ၊ သူတော်ကောင်း၊ သူဌေး နှင့် အဓိပတိ ၉ ဌာန</title>
   <link rel="stylesheet" href="style.css?v=main-menu">
-  <script defer src="bundle.js?v=island-nakshatras"></script>
+  <script defer src="bundle.js?v=ravi-yoga"></script>
 </head>
 <body>
   <header class="top">
@@ -61,6 +61,10 @@
         <button type="button" class="tool-button" data-view="islands">
           <span class="tool-icon" aria-hidden="true">✥</span>
           <span><strong>ကျွန်းနက္ခတ်</strong><small>၂၇ လုံးမူနှင့် ၂၈ လုံးမူ ယှဉ်ကြည့်ရန်</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="ravi">
+          <span class="tool-icon" aria-hidden="true">☉</span>
+          <span><strong>ရဝိယုဂ်</strong><small>မြို့အလိုက် နေထွက်ချိန်တွင် ရှိမရှိ စစ်ရန်</small></span>
         </button>
         <button type="button" class="tool-button" data-view="catalog">
           <span class="tool-icon" aria-hidden="true">◈</span>
@@ -289,6 +293,26 @@
         </details>
         <p class="hint">၂၈ လုံးမူတွင် အဘိဇိတ်အတွက် စန်း၏ နိရာယနလောင်ဂျီတွဒ် ၂၇၆°၄၀′ မှ ၂၈၀°၅၃′၂၀″ မတိုင်မီအထိကို သုံးထားပါသည်။ <a href="https://egyankosh.ac.in/bitstream/123456789/81139/1/Unit-2.pdf#page=12">အဘိဇိတ်တွက်နည်း အကိုးအကား</a></p>
       </div>
+    </section>
+
+    <section id="view-ravi" aria-labelledby="ravi-heading" hidden>
+      <form id="ravi-form" class="panel controls">
+        <h2 id="ravi-heading">ရဝိယုဂ်</h2>
+        <div class="form-two-col">
+          <label class="field">စစ်ဆေးမည့်ရက်
+            <input id="ravi-date" type="date" min="1900-01-01" max="2150-12-31" required>
+          </label>
+          <label class="field">မြို့ရှာရန်
+            <input id="ravi-city-search" type="search" placeholder="မြန်မာ သို့မဟုတ် English">
+          </label>
+          <label class="field">နေထွက်ချိန်တွက်မည့်မြို့
+            <select id="ravi-city" required></select>
+          </label>
+        </div>
+        <div><button class="janma-submit" type="submit">နေထွက်ချိန် စစ်မည်</button></div>
+        <p class="hint">နေစီးနက္ခတ်ကို ၁ လုံးမြောက်အဖြစ် စရေတွက်ပြီး စန်းနက္ခတ်က ၄၊ ၆၊ ၉၊ ၁၀၊ ၁၃ သို့မဟုတ် ၂၀ လုံးမြောက်တွင် ရှိလျှင် ရဝိယုဂ် ဖြစ်ပါသည်။</p>
+      </form>
+      <div id="ravi-output" aria-live="polite"></div>
     </section>
 
     <!-- 27 NAKSHATRA CATALOG & AUTHOR GUIDE -->
