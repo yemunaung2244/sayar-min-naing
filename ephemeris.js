@@ -27,6 +27,9 @@ const PADA_SPAN = 360 / 108; // 3° 20'
 const RASHI_SPAN = 30;
 const MYANMAR_DIGITS = '၀၁၂၃၄၅၆၇၈၉';
 
+// Sunday through Saturday. Weekday labels start with Saturday in MOD7.
+const YADANAPON_OFFSETS = [-9, 0, -7, 2, 4, 6, -5];
+
 export function toMM(value) {
   return String(value).replace(/[0-9]/g, d => MYANMAR_DIGITS[Number(d)]);
 }
@@ -451,6 +454,16 @@ export function computeAdhipatiSystem(meYear, refInstant = new Date()) {
   const adhipatiNum = adhipatiRem === 0 ? 27 : adhipatiRem; // 1..27
   const adhipatiIndex = adhipatiNum - 1;                    // 0..26
 
+  const yadanapon = YADANAPON_OFFSETS.map((offset, day) => {
+    const nakIndex = posMod(adhipatiIndex + offset, NAKSHATRAS.length);
+    return {
+      dayName: MYANMAR_WEEKDAYS_MOD7[(day + 1) % 7],
+      offset,
+      nakNum: nakIndex + 1,
+      nakName: NAKSHATRAS[nakIndex],
+    };
+  });
+
   const stations = ADHIPATI_STATIONS.map((st, i) => {
     const nakIndex = (adhipatiIndex + st.offset) % 27;
     const nakNum = nakIndex + 1;
@@ -507,6 +520,7 @@ export function computeAdhipatiSystem(meYear, refInstant = new Date()) {
     adhipatiNum,
     adhipatiIndex,
     adhipatiName: NAKSHATRAS[adhipatiIndex],
+    yadanapon,
     stations,
     thiriStation,
     thiriMoonWindow,

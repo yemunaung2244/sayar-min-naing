@@ -529,6 +529,37 @@ function renderAdhipatiView() {
     </section>
   `;
 
+  const yadanaponHtml = `
+    <section class="system-block" aria-labelledby="yadanapon-heading">
+      <div class="system-block-header">
+        <h3 id="yadanapon-heading">ရတနာပုံနက္ခတ်</h3>
+      </div>
+      <div class="system-block-body">
+        <p>ရွေးထားသော မြန်မာသက္ကရာဇ်၏ အဓိပတိနက္ခတ်မှ မွေးနေ့အလိုက် တွက်ထားပါသည်။ မွေးနှစ်အတွက် သိလိုပါက မိမိမွေးသည့် မြန်မာသက္ကရာဇ်ကို ထည့်ပါ။</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">မွေးနေ့</th>
+                <th scope="col">အဓိပတိမှ တွက်နည်း</th>
+                <th scope="col">ရတနာပုံနက္ခတ်</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${adh.yadanapon.map(({ dayName, offset, nakNum, nakName }) => `
+                <tr>
+                  <th scope="row">${dayName}</th>
+                  <td>${offset === 0 ? 'အဓိပတိအတိုင်း' : `${toMM(adh.adhipatiNum)} ${offset < 0 ? '−' : '+'} ${toMM(Math.abs(offset))}`}</td>
+                  <td><strong>${nakName}</strong> (${toMM(nakNum)})</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  `;
+
   const stationsTableHtml = `
     <section class="system-block">
       <div class="system-block-header">
@@ -655,7 +686,7 @@ function renderAdhipatiView() {
     </section>
   `;
 
-  out.innerHTML = overviewHtml + stationsTableHtml + fivefoldHtml + notesHtml;
+  out.innerHTML = overviewHtml + yadanaponHtml + stationsTableHtml + fivefoldHtml + notesHtml;
 
   // Update quick-year active pills
   document.querySelectorAll('#adh-quick-years button').forEach(btn => {

@@ -9989,6 +9989,9 @@ const PADA_SPAN = 360 / 108; // 3° 20'
 const RASHI_SPAN = 30;
 const MYANMAR_DIGITS = '၀၁၂၃၄၅၆၇၈၉';
 
+// Sunday through Saturday. Weekday labels start with Saturday in MOD7.
+const YADANAPON_OFFSETS = [-9, 0, -7, 2, 4, 6, -5];
+
 function toMM(value) {
   return String(value).replace(/[0-9]/g, d => MYANMAR_DIGITS[Number(d)]);
 }
@@ -10413,6 +10416,16 @@ function computeAdhipatiSystem(meYear, refInstant = new Date()) {
   const adhipatiNum = adhipatiRem === 0 ? 27 : adhipatiRem; // 1..27
   const adhipatiIndex = adhipatiNum - 1;                    // 0..26
 
+  const yadanapon = YADANAPON_OFFSETS.map((offset, day) => {
+    const nakIndex = posMod(adhipatiIndex + offset, NAKSHATRAS.length);
+    return {
+      dayName: MYANMAR_WEEKDAYS_MOD7[(day + 1) % 7],
+      offset,
+      nakNum: nakIndex + 1,
+      nakName: NAKSHATRAS[nakIndex],
+    };
+  });
+
   const stations = ADHIPATI_STATIONS.map((st, i) => {
     const nakIndex = (adhipatiIndex + st.offset) % 27;
     const nakNum = nakIndex + 1;
@@ -10469,6 +10482,7 @@ function computeAdhipatiSystem(meYear, refInstant = new Date()) {
     adhipatiNum,
     adhipatiIndex,
     adhipatiName: NAKSHATRAS[adhipatiIndex],
+    yadanapon,
     stations,
     thiriStation,
     thiriMoonWindow,
@@ -10984,6 +10998,37 @@ function renderAdhipatiView() {
     </section>
   `;
 
+  const yadanaponHtml = `
+    <section class="system-block" aria-labelledby="yadanapon-heading">
+      <div class="system-block-header">
+        <h3 id="yadanapon-heading">ရတနာပုံနက္ခတ်</h3>
+      </div>
+      <div class="system-block-body">
+        <p>ရွေးထားသော မြန်မာသက္ကရာဇ်၏ အဓိပတိနက္ခတ်မှ မွေးနေ့အလိုက် တွက်ထားပါသည်။ မွေးနှစ်အတွက် သိလိုပါက မိမိမွေးသည့် မြန်မာသက္ကရာဇ်ကို ထည့်ပါ။</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">မွေးနေ့</th>
+                <th scope="col">အဓိပတိမှ တွက်နည်း</th>
+                <th scope="col">ရတနာပုံနက္ခတ်</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${adh.yadanapon.map(({ dayName, offset, nakNum, nakName }) => `
+                <tr>
+                  <th scope="row">${dayName}</th>
+                  <td>${offset === 0 ? 'အဓိပတိအတိုင်း' : `${toMM(adh.adhipatiNum)} ${offset < 0 ? '−' : '+'} ${toMM(Math.abs(offset))}`}</td>
+                  <td><strong>${nakName}</strong> (${toMM(nakNum)})</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  `;
+
   const stationsTableHtml = `
     <section class="system-block">
       <div class="system-block-header">
@@ -11110,7 +11155,7 @@ function renderAdhipatiView() {
     </section>
   `;
 
-  out.innerHTML = overviewHtml + stationsTableHtml + fivefoldHtml + notesHtml;
+  out.innerHTML = overviewHtml + yadanaponHtml + stationsTableHtml + fivefoldHtml + notesHtml;
 
   // Update quick-year active pills
   document.querySelectorAll('#adh-quick-years button').forEach(btn => {
