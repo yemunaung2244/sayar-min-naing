@@ -10944,7 +10944,8 @@ function renderNatalResult() {
     </section>
   `;
   out.innerHTML = headerHtml + bodyHtml + yearlyHtml
-    + mahindaResultHtml(janmaMoon.nakIndex) + elementsResultHtml(janmaMoon.nakIndex, birthLunar.phase);
+    + mahindaResultHtml(janmaMoon.nakIndex) + elementsResultHtml(janmaMoon.nakIndex, birthLunar.phase)
+    + islandResultHtml(janmaMoon);
   out.querySelectorAll('.nt-switcher button').forEach(btn => {
     btn.addEventListener('click', () => {
       state.natalTab = btn.dataset.nt;
@@ -11290,6 +11291,74 @@ function elementsResultHtml(index, phaseName) {
   `;
 }
 
+const ISLANDS_27 = [
+  ['အရှေ့ကျွန်း', [2, 3, 4, 5]],
+  ['အရှေ့ကျွန်းနှင့်ဆိုင်သော မြစ်နက္ခတ်', [6, 8]],
+  ['တောင်ကျွန်း', [9, 10, 11, 12]],
+  ['တောင်ကျွန်းနှင့်ဆိုင်သော မြစ်နက္ခတ်', [13, 15]],
+  ['အနောက်ကျွန်း', [16, 17, 18, 19]],
+  ['အနောက်ကျွန်းနှင့်ဆိုင်သော မြစ်နက္ခတ်', [20, 23]],
+  ['မြောက်ကျွန်း', [21, 24, 25, 26]],
+  ['မြောက်ကျွန်းနှင့်ဆိုင်သော မြစ်နက္ခတ်', [1, 27]],
+  ['မြင့်မိုရ်တောင်', [7, 14, 22]],
+];
+
+const ISLANDS_28 = [
+  ['အရှေ့ကျွန်း', [1, 2, 3, 4]],
+  ['အရှေ့ကျွန်းနှင့် မြင့်မိုရ်တောင်ကြား ပင်လယ်', [5, 27]],
+  ['မြင့်မိုရ်တောင်', [6, 13, 20, 26]],
+  ['တောင်ကျွန်းနှင့် မြင့်မိုရ်တောင်ကြား ပင်လယ်', [7, 12]],
+  ['တောင်ကျွန်း', [8, 9, 10, 11]],
+  ['အနောက်ကျွန်းနှင့် မြင့်မိုရ်တောင်ကြား ပင်လယ်', [14, 19, 21, 25]],
+  ['အနောက်ကျွန်း', [15, 16, 17, 18]],
+  ['မြောက်ကျွန်း', [28, 22, 23, 24]],
+];
+
+const ABHIJIT_START = 276 + 40 / 60;
+const ABHIJIT_END = 280 + 53 / 60 + 20 / 3600;
+const ISLAND_STAR_NAMES = [...NAKSHATRAS, 'အဘိဇိတ်'];
+
+function islandGroup(groups, starNumber) {
+  return groups.find(([, members]) => members.includes(starNumber))[0];
+}
+
+function islandResultHtml(moon) {
+  const star27 = moon.nakIndex + 1;
+  const star28 = moon.lon >= ABHIJIT_START && moon.lon < ABHIJIT_END ? 28 : star27;
+  return `
+    <section class="system-block">
+      <div class="system-block-header"><h3>ကျွန်းနက္ခတ် · မွေးစဉ်စန်း</h3></div>
+      <div class="system-block-body table-scroll">
+        <table class="data-table">
+          <thead><tr><th scope="col">မူ</th><th scope="col">နက္ခတ်</th><th scope="col">ကျရောက်ရာ</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">၂၇ လုံးမူ</th><td>${ISLAND_STAR_NAMES[star27 - 1]}</td><td>${islandGroup(ISLANDS_27, star27)}</td></tr>
+            <tr><th scope="row">၂၈ လုံးမူ</th><td>${ISLAND_STAR_NAMES[star28 - 1]}</td><td>${islandGroup(ISLANDS_28, star28)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function renderIslandsView() {
+  const moon = state.natalResult?.natalChart.points[2];
+  $('islands-output').innerHTML = moon
+    ? islandResultHtml(moon)
+    : '<p class="hint">မွေးဇာတာတွက်ပြီးပါက ကိုယ်ပိုင်ရလဒ် နှစ်မူလုံးကို ဒီနေရာမှာ ပြပါမည်။</p>';
+  $('islands-reference').innerHTML = [[27, ISLANDS_27], [28, ISLANDS_28]].map(([total, groups]) => `
+    <div class="table-scroll">
+      <table class="data-table">
+        <caption>${toMM(total)} လုံးမူ</caption>
+        <thead><tr><th scope="col">အုပ်စု</th><th scope="col">နက္ခတ်များ</th></tr></thead>
+        <tbody>
+          ${groups.map(([group, members]) => `<tr><th scope="row">${group}</th><td>${members.map(number => ISLAND_STAR_NAMES[number - 1]).join('၊ ')}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `).join('');
+}
+
 function renderCatalogView() {
   const now = new Date();
   const currentMoon = computeTenPointChart(now).moonWindow;
@@ -11451,7 +11520,7 @@ const YEARLY_TOOLS = {
   yadanapon: { mode: 'yadanapon', title: 'ရတနာပုံနက္ခတ်' },
   fivefold: { mode: 'fivefold', title: 'အထွန်း / ပုတိ' },
 };
-const TOOL_SECTIONS = ['home', 'transit', 'natal', 'adhipati', 'mahinda', 'elements', 'catalog'];
+const TOOL_SECTIONS = ['home', 'transit', 'natal', 'adhipati', 'mahinda', 'elements', 'islands', 'catalog'];
 
 function navigateTo(view) {
   const hash = '#' + view;
@@ -11475,6 +11544,7 @@ function switchView(nextView) {
   if (section === 'transit') renderTransitView();
   if (section === 'mahinda') renderMahindaView();
   if (section === 'elements') renderElementsView();
+  if (section === 'islands') renderIslandsView();
   if (section === 'catalog') renderCatalogView();
 
   const heading = $(`view-${section}`).querySelector('h1, h2');

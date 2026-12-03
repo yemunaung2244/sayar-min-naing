@@ -7,7 +7,7 @@
   <meta name="description" content="ဆရာမင်းနိုင် နက္ခတ်မှတ်စု — ဥတ္တမ၊ သူတော်ကောင်းနဲ့ သူဌေး ပါဒ်တွက်စက် နှင့် အဓိပတိစသော နက္ခတ် (၉) ဌာန / အထွန်းနှင့် ပုတိ တွက်စက်">
   <title>ဆရာမင်းနိုင် · ဥတ္တမ၊ သူတော်ကောင်း၊ သူဌေး နှင့် အဓိပတိ ၉ ဌာန</title>
   <link rel="stylesheet" href="style.css?v=main-menu">
-  <script defer src="bundle.js?v=auto-birth"></script>
+  <script defer src="bundle.js?v=island-nakshatras"></script>
 </head>
 <body>
   <header class="top">
@@ -57,6 +57,10 @@
         <button type="button" class="tool-button" data-view="elements">
           <span class="tool-icon" aria-hidden="true">◇</span>
           <span><strong>ဓာတ်ငါးပါး</strong><small>ဇနမနက္ခတ်နှင့် လအခြမ်းအလိုက်</small></span>
+        </button>
+        <button type="button" class="tool-button" data-view="islands">
+          <span class="tool-icon" aria-hidden="true">✥</span>
+          <span><strong>ကျွန်းနက္ခတ်</strong><small>၂၇ လုံးမူနှင့် ၂၈ လုံးမူ ယှဉ်ကြည့်ရန်</small></span>
         </button>
         <button type="button" class="tool-button" data-view="catalog">
           <span class="tool-icon" aria-hidden="true">◈</span>
@@ -272,6 +276,19 @@
         </details>
       </div>
       <div id="elements-output" aria-live="polite"></div>
+    </section>
+
+    <section id="view-islands" aria-labelledby="islands-heading" hidden>
+      <div class="panel controls">
+        <h2 id="islands-heading">ကျွန်းနက္ခတ်</h2>
+        <div><button class="akha-edit" type="button" data-view="natal">မွေးရက်၊ မွေးချိန်၊ မြို့ဖြင့် တွက်ရန်</button></div>
+        <div id="islands-output" aria-live="polite"></div>
+        <details>
+          <summary>၂၇ လုံးမူနှင့် ၂၈ လုံးမူ အုပ်စုဇယား</summary>
+          <div id="islands-reference"></div>
+        </details>
+        <p class="hint">၂၈ လုံးမူတွင် အဘိဇိတ်အတွက် စန်း၏ နိရာယနလောင်ဂျီတွဒ် ၂၇၆°၄၀′ မှ ၂၈၀°၅၃′၂၀″ မတိုင်မီအထိကို သုံးထားပါသည်။ <a href="https://egyankosh.ac.in/bitstream/123456789/81139/1/Unit-2.pdf#page=12">အဘိဇိတ်တွက်နည်း အကိုးအကား</a></p>
+      </div>
     </section>
 
     <!-- 27 NAKSHATRA CATALOG & AUTHOR GUIDE -->
